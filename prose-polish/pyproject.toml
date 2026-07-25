@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prose-polish"
+version = "0.1.0"
+description = "Lightweight, Markdown-aware LanguageTool client for polishing generated documents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "LGPL-2.1-or-later" }
+dependencies = [
+    # The grammar engine itself. Manages a local LanguageTool server or talks
+    # to the public/remote API. Installed separately so the core stays testable.
+    "language_tool_python>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+prose-polish = "prose_polish.cli:main"
+
+[tool.setuptools]
+packages = ["prose_polish"]
